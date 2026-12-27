@@ -1,12 +1,10 @@
-# Camp 2 — State & useState
+# Camp 3 — Delete a Task
 
-Goal: add a task to the list.
+Goal: delete a task when clicking X.
 
-1. Import useState and replace the static array with state of string[]. Start with an empty array.
-2. Create state for the input (string).
-3. Connect the input to state with value and onChange.
-4. Create a function that adds the input to the array using a new array.
-5. Do not add an empty string or a duplicate task. Clear the input after adding.
-6. Call the function when clicking Add.
+1. Create a delete function in App. It receives one task and uses filter.
+2. Pass the function to TodoList and update its interface.
+3. Pass it to TodoCard and update its interface.
+4. Call the function with the current task when clicking X.
 
-Check: typing does not add a task. Clicking Add adds it and clears the input.
+Check: add three tasks, click X on the middle task, and see that only this task disappears.
