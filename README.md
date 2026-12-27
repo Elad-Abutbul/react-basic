@@ -1,55 +1,61 @@
 # React Basic
 
-בסדנה נבנה אפליקציית ניהול משימות פשוטה עם React, TypeScript ו-Tailwind CSS.
+In this workshop, we will build a simple todo app with React, TypeScript and Tailwind CSS.
 
-## איך מתחילים?
+## Getting started
 
-נדרשת גרסת Node.js נתמכת של Vite (22.12 ומעלה; מומלץ Node 24 LTS).
+Use a version of Node.js supported by Vite (22.12 or later; Node 24 LTS is recommended).
 
 ```bash
 npm install
 npm run dev
 ```
 
-פתחו בדפדפן את הכתובת שמופיעה בטרמינל.
+Open the address shown in the terminal in your browser.
 
-## איך האפליקציה בנויה?
+## App structure
 
-- App: מחזיקה את המידע ואת הפונקציות של האפליקציה.
-- TodoList: מקבלת מערך של משימות ומציגה אותו.
-- TodoCard: מציגה משימה אחת.
+- App: holds the app's data and functions.
+- TodoList: receives an array of tasks and displays the list.
+- TodoCard: displays one task.
 
-## מחנות אימון
+## Training camps
 
-| Branch | משימה |
+| Branch | Exercise |
 | --- | --- |
-| `01-components` | יצירת מערך סטטי, קומפוננטות, Interface, Props ו-map |
-| `02-state` | useState, שדה קלט והוספת משימות |
-| `03-delete` | מחיקת משימה והעברת פונקציות ב-Props |
-| `04-solution` | הפתרון הסופי |
+| `01-components` | Static array, components, interfaces, props, map and keys |
+| `02-state` | useState, input and adding tasks |
+| `03-delete` | Deleting tasks and passing functions through props |
+| `04-solution` | Final solution |
 
-בכל ענף הפתרון של השלב הקודם כבר קיים. עבדו לפי הקובץ EXERCISE.md והערות TODO בקוד.
+Each new camp includes the solution to the previous camp. Follow EXERCISE.md and the TODO comments in the code.
 
-## מעבר לענף הבא
+## Moving to the next branch
 
-לפני מעבר לענף אחר, שמרו את השינויים שלכם בקומיט מקומי או ב-stash.
+Before switching branches, save your changes with a local commit or a stash.
+
+Start with:
 
 ```bash
 git switch 01-components
 ```
 
+When you finish the first camp:
+
 ```bash
-git stash push -u -m "my practice"
+git stash push -u -m "camp 1 practice"
 git switch 02-state
 ```
 
-בענפים הבאים השתמשו באותה פקודה עם שם הענף המתאים.
+Repeat with the appropriate branch name for the next camp.
 
-## נתקעתם?
+To return to saved work, switch back to the original branch. If you used a stash, use `git stash list` to find it and apply the matching stash with `git stash apply`.
 
-פתחו את הקובץ AI-HELP.md והעתיקו את הפרומפט לצ'אט שלכם כדי לקבל רמזים בלי לקבל את הפתרון.
+## Need help?
 
-## בדיקות
+Use the prompt in AI-HELP.md to get hints without revealing the solution.
+
+## Checks
 
 ```bash
 npm run lint
