@@ -1,20 +1,24 @@
-// TODO: Update the interface for a task object and the toggle function.
+import type { Task } from '../interfaces/Task'
+
 interface TodoCardProps {
-  task: string
-  onDelete: (task: string) => void
+  task: Task
+  onDelete: (title: string) => void
+  onToggle: (title: string) => void
 }
 
 function TodoCard(props: TodoCardProps) {
   return (
     <div className="flex justify-between border rounded p-3">
-      <div className="flex items-center gap-2">
-        {/* TODO: Connect checked and onChange to the task. */}
-        <input type="checkbox" />
-        {/* TODO: Display the title and add line-through when completed. */}
-        <span>{props.task}</span>
-      </div>
+      <label className="flex items-center gap-2">
+        <input
+          type="checkbox"
+          checked={props.task.completed}
+          onChange={() => props.onToggle(props.task.title)}
+        />
+        <span className={props.task.completed ? 'line-through' : ''}>{props.task.title}</span>
+      </label>
 
-      <button onClick={() => props.onDelete(props.task)} className="text-red-500">
+      <button onClick={() => props.onDelete(props.task.title)} className="text-red-500">
         X
       </button>
     </div>
