@@ -1,6 +1,6 @@
 interface TodoCardProps {
   task: string
-  // TODO: Add the delete function to the interface.
+  onDelete: (task: string) => void
 }
 
 function TodoCard(props: TodoCardProps) {
@@ -8,8 +8,9 @@ function TodoCard(props: TodoCardProps) {
     <div className="flex justify-between border rounded p-3">
       <span>{props.task}</span>
 
-      {/* TODO: Call the delete function with this task on click. */}
-      <button className="text-red-500">X</button>
+      <button onClick={() => props.onDelete(props.task)} className="text-red-500">
+        X
+      </button>
     </div>
   )
 }

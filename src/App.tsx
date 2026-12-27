@@ -12,7 +12,9 @@ function App() {
     setInput('')
   }
 
-  // TODO: Create a function to delete a task using filter.
+  function handleDeleteTask(task: string) {
+    setTasks(tasks.filter(t => t !== task))
+  }
 
   return (
     <div className="max-w-md mx-auto p-6">
@@ -34,8 +36,7 @@ function App() {
         </button>
       </div>
 
-      {/* TODO: Pass the delete function to TodoList. */}
-      <TodoList tasks={tasks} />
+      <TodoList tasks={tasks} onDelete={handleDeleteTask} />
     </div>
   )
 }

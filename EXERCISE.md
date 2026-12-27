@@ -1,10 +1,9 @@
-# Camp 3 — Delete a Task
+# Final Solution
 
-Goal: delete a task when clicking X.
+The app is complete. You can add and delete tasks.
 
-1. Create a delete function in App. It receives one task and uses filter.
-2. Pass the function to TodoList and update its interface.
-3. Pass it to TodoCard and update its interface.
-4. Call the function with the current task when clicking X.
+- App holds state and changes it.
+- TodoList receives tasks and passes the delete function to each TodoCard.
+- TodoCard displays a task and calls the delete function when clicking X.
 
-Check: add three tasks, click X on the middle task, and see that only this task disappears.
+Try adding three tasks, deleting one, and adding another. The input clears after adding.
