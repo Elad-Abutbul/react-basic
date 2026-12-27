@@ -5,11 +5,16 @@ function App() {
   const [tasks, setTasks] = useState<string[]>([])
   const [input, setInput] = useState<string>('')
 
-  // TODO: Allow adding a task to the start or end.
-  function handleAddTask() {
+  // TODO: Create state for the search input.
+
+  function handleAddTask(where: 'start' | 'end') {
     if (input === '' || tasks.includes(input)) return
 
-    setTasks([...tasks, input])
+    if (where === 'start') {
+      setTasks([input, ...tasks])
+    } else {
+      setTasks([...tasks, input])
+    }
     setInput('')
   }
 
@@ -17,13 +22,17 @@ function App() {
     setTasks(tasks.filter(t => t !== task))
   }
 
-  // TODO: Create a function to clear all tasks.
+  function handleClearTasks() {
+    setTasks([])
+  }
+
+  // TODO: Find the tasks that match the search text.
 
   return (
     <div className="max-w-md mx-auto p-6">
       <h1 className="text-2xl font-bold mb-4">My Tasks</h1>
 
-      {/* TODO: Show the total number of tasks. */}
+      <p className="mb-3">Total: {tasks.length}</p>
 
       <div className="flex gap-2">
         <input
@@ -34,7 +43,7 @@ function App() {
         />
 
         <button
-          onClick={handleAddTask}
+          onClick={() => handleAddTask('end')}
           className="bg-blue-500 text-white rounded px-4"
         >
           Add
@@ -42,11 +51,14 @@ function App() {
       </div>
 
       <div className="flex gap-2 mt-2">
-        {/* TODO: Connect the buttons to the correct functions. */}
-        <button className="border rounded px-3 py-1">Add to start</button>
-        <button className="text-red-500 px-3 py-1">Clear all</button>
+        <button onClick={() => handleAddTask('start')} className="border rounded px-3 py-1">Add to start</button>
+        <button onClick={handleClearTasks} className="text-red-500 px-3 py-1">Clear all</button>
       </div>
 
+      {/* TODO: Connect the search input to its state. */}
+      <input placeholder="Search tasks" className="border rounded p-2 w-full mt-4" />
+
+      {/* TODO: Pass the matching tasks to TodoList. */}
       <TodoList tasks={tasks} onDelete={handleDeleteTask} />
     </div>
   )

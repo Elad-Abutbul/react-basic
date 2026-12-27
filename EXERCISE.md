@@ -1,11 +1,12 @@
-# Bonus Camp 5 — Task Actions
+# Bonus Camp 6 — Search Tasks
 
-Goal: add more controls without adding any new state.
+Goal: search the list without changing the original tasks.
 
-1. Show the number of tasks below the heading.
-2. Make the Add to start button add a task at the beginning of the list.
-3. Keep the Add button adding to the end. Reuse the same add function.
-4. Connect Clear all to a function that removes every task.
-5. Keep the existing empty and duplicate task checks.
+1. Create string state for the search input.
+2. Connect the input with value and onChange.
+3. Use filter to create a list of tasks that include the search text.
+4. Pass the filtered list to TodoList instead of all tasks.
+5. Keep the total count based on all tasks.
+6. Optional: make the search case-insensitive.
 
-Check: add A, add B to the start, then add C to the end. The list should be B, A, C. The count should be 3. Clear all should leave an empty list and a count of 0.
+Check: add Learn React and Learn TypeScript. Search for React. Only Learn React should appear. Clear the search and both tasks should return. Deleting a matching task must still delete it from the original list.
