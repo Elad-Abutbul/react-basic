@@ -2,12 +2,15 @@ import { useState } from 'react'
 import TodoList from './components/TodoList'
 
 function App() {
+  // TODO: Create a Task interface with title and completed.
+  // TODO: Change the tasks array to use the Task interface.
   const [tasks, setTasks] = useState<string[]>([])
   const [input, setInput] = useState<string>('')
 
-  // TODO: Create state for the search input.
+  const [search, setSearch] = useState<string>('')
 
   function handleAddTask(where: 'start' | 'end') {
+    // TODO: Check task titles and add a new task object.
     if (input === '' || tasks.includes(input)) return
 
     if (where === 'start') {
@@ -19,6 +22,7 @@ function App() {
   }
 
   function handleDeleteTask(task: string) {
+    // TODO: Delete using the task title.
     setTasks(tasks.filter(t => t !== task))
   }
 
@@ -26,13 +30,16 @@ function App() {
     setTasks([])
   }
 
-  // TODO: Find the tasks that match the search text.
+  // TODO: Create a function that toggles the completed value using map.
+  // TODO: Search using the task title.
+  const visibleTasks = tasks.filter(task => task.toLowerCase().includes(search.toLowerCase()))
 
   return (
     <div className="max-w-md mx-auto p-6">
       <h1 className="text-2xl font-bold mb-4">My Tasks</h1>
 
       <p className="mb-3">Total: {tasks.length}</p>
+      {/* TODO: Show how many tasks are completed. */}
 
       <div className="flex gap-2">
         <input
@@ -55,11 +62,10 @@ function App() {
         <button onClick={handleClearTasks} className="text-red-500 px-3 py-1">Clear all</button>
       </div>
 
-      {/* TODO: Connect the search input to its state. */}
-      <input placeholder="Search tasks" className="border rounded p-2 w-full mt-4" />
+      <input placeholder="Search tasks" value={search} onChange={e => setSearch(e.target.value)} className="border rounded p-2 w-full mt-4" />
 
-      {/* TODO: Pass the matching tasks to TodoList. */}
-      <TodoList tasks={tasks} onDelete={handleDeleteTask} />
+      {/* TODO: Pass the toggle function to TodoList. */}
+      <TodoList tasks={visibleTasks} onDelete={handleDeleteTask} />
     </div>
   )
 }

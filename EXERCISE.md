@@ -1,12 +1,15 @@
-# Bonus Camp 6 — Search Tasks
+# Bonus Camp 7 — Complete Tasks
 
-Goal: search the list without changing the original tasks.
+Goal: mark individual tasks as completed while keeping all existing features.
 
-1. Create string state for the search input.
-2. Connect the input with value and onChange.
-3. Use filter to create a list of tasks that include the search text.
-4. Pass the filtered list to TodoList instead of all tasks.
-5. Keep the total count based on all tasks.
-6. Optional: make the search case-insensitive.
+1. Create a Task interface in a separate file. It has a title (string) and completed (boolean).
+2. Change the task state from string[] to Task[]. New tasks start with completed equal to false.
+3. Update the add, delete, search and duplicate checks to work with task titles.
+4. Create a toggle function in App. Use map to create a new array and change only the selected task.
+5. Update the props interfaces in TodoList and TodoCard. Pass the toggle function through both components.
+6. Connect the checkbox to the task's completed value and call the toggle function when it changes.
+7. Show completed tasks with a line-through style. Show the number of completed tasks in App.
 
-Check: add Learn React and Learn TypeScript. Search for React. Only Learn React should appear. Clear the search and both tasks should return. Deleting a matching task must still delete it from the original list.
+Task titles are still unique, so use the title as the key. Do not change titles in this exercise.
+
+Check: add three tasks, complete the middle one, search for it, and uncheck it. The other tasks should not change. Deleting a completed task should update the completed count.
