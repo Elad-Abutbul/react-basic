@@ -5,6 +5,7 @@ function App() {
   const [tasks, setTasks] = useState<string[]>([])
   const [input, setInput] = useState<string>('')
 
+  // TODO: Allow adding a task to the start or end.
   function handleAddTask() {
     if (input === '' || tasks.includes(input)) return
 
@@ -16,9 +17,13 @@ function App() {
     setTasks(tasks.filter(t => t !== task))
   }
 
+  // TODO: Create a function to clear all tasks.
+
   return (
     <div className="max-w-md mx-auto p-6">
       <h1 className="text-2xl font-bold mb-4">My Tasks</h1>
+
+      {/* TODO: Show the total number of tasks. */}
 
       <div className="flex gap-2">
         <input
@@ -34,6 +39,12 @@ function App() {
         >
           Add
         </button>
+      </div>
+
+      <div className="flex gap-2 mt-2">
+        {/* TODO: Connect the buttons to the correct functions. */}
+        <button className="border rounded px-3 py-1">Add to start</button>
+        <button className="text-red-500 px-3 py-1">Clear all</button>
       </div>
 
       <TodoList tasks={tasks} onDelete={handleDeleteTask} />
