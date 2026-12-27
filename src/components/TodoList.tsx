@@ -1,12 +1,18 @@
-// TODO: Create an interface for the props.
-// TODO: Receive the tasks using props.
+import TodoCard from './TodoCard'
 
-function TodoList() {
+// TODO: Update the interface for task objects and the toggle function.
+interface TodoListProps {
+  tasks: string[]
+  onDelete: (task: string) => void
+}
+
+function TodoList(props: TodoListProps) {
   return (
     <div className="space-y-2 mt-4">
-      {/* TODO: Import TodoCard. */}
-      {/* TODO: Use map to render a TodoCard for each task. */}
-      {/* TODO: Pass each task and add a unique key. */}
+      {/* TODO: Use each task title as the key and pass the toggle function. */}
+      {props.tasks.map(task => (
+        <TodoCard key={task} task={task} onDelete={props.onDelete} />
+      ))}
     </div>
   )
 }
