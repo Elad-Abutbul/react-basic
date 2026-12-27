@@ -1,11 +1,11 @@
-// TODO: Create an interface for the props.
-// TODO: Receive the task using props.
+interface TodoCardProps {
+  task: string
+}
 
-function TodoCard() {
+function TodoCard(props: TodoCardProps) {
   return (
     <div className="flex justify-between border rounded p-3">
-      {/* TODO: Display the task instead of the text below. */}
-      <span>Task</span>
+      <span>{props.task}</span>
     </div>
   )
 }

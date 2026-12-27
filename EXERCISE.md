@@ -1,11 +1,12 @@
-# Camp 1 — Components & Props
+# Camp 2 — State & useState
 
-Goal: show three tasks on the screen.
+Goal: add a task to the list.
 
-1. Create an array of three unique strings in App.
-2. Pass the array to TodoList.
-3. In TodoList and TodoCard, create interfaces for the props.
-4. Use map to render one TodoCard per task. Pass the task and a unique key.
-5. In TodoCard, display the task.
+1. Import useState and replace the static array with state of string[]. Start with an empty array.
+2. Create state for the input (string).
+3. Connect the input to state with value and onChange.
+4. Create a function that adds the input to the array using a new array.
+5. Do not add an empty string or a duplicate task. Clear the input after adding.
+6. Call the function when clicking Add.
 
-Check: all three tasks are visible and changing the array changes the list.
+Check: typing does not add a task. Clicking Add adds it and clears the input.
