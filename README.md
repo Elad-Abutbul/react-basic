@@ -49,7 +49,9 @@ git switch 01-components
 When you finish the first camp:
 
 ```bash
-git stash push -u -m "camp 1 practice"
+git add .
+git commit -m "Complete camp 1"
+git push origin HEAD
 git switch 02-state
 ```
 
